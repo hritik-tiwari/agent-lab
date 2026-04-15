@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Agent Playground</p>
+        <h1>Learn how AI agents think, choose tools, and finish tasks.</h1>
+        <p class="hero-text">
+          Agent Lab is a beginner-friendly simulation of the core agent loop:
+          plan, act, observe, and answer. Type a goal below and watch the agent
+          pick tools, keep lightweight memory, and explain what it did.
+        </p>
+      </div>
+      <div class="hero-card">
+        <p class="card-label">Core loop</p>
+        <ol class="loop-list">
+          <li>Read the goal</li>
+          <li>Pick a tool</li>
+          <li>Use the tool</li>
+          <li>Update memory</li>
+          <li>Return a result</li>
+        </ol>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="panel panel-input">
+        <div class="panel-heading">
+          <h2>Give the agent a task</h2>
+          <p>Try a math question, study goal, or summary request.</p>
+        </div>
+
+        <form id="agent-form" class="task-form">
+          <label for="task-input" class="field-label">Goal</label>
+          <textarea
+            id="task-input"
+            name="task"
+            rows="6"
+            placeholder="Example: I have a calculus test in 5 days. Build me a study plan and estimate how many hours I need if I can study 2 hours a day."
+          ></textarea>
+
+          <div class="quick-prompts" aria-label="Sample prompts">
+            <button type="button" class="prompt-chip" data-prompt="Make a 4-day study plan for learning JavaScript arrays and objects.">
+              Study plan
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="What is 18 * 7 + 44 / 2? Show me the steps.">
+              Calculator
+            </button>
+            <button type="button" class="prompt-chip" data-prompt="Summarize this: GitHub helps store code online, track changes, and collaborate with others.">
+              Summarize
+            </button>
+          </div>
+
+          <button id="run-button" class="run-button" type="submit">Run agent</button>
+        </form>
+      </section>
+
+      <section class="panel panel-output">
+        <div class="panel-heading">
+          <h2>Agent trace</h2>
+          <p>Each step below shows what the agent did internally.</p>
+        </div>
+        <div id="trace" class="trace">
+          <article class="trace-item empty-state">
+            <p class="trace-title">Waiting for a task</p>
+            <p class="trace-body">Run the agent to see tool calls, observations, memory updates, and the final answer.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel panel-memory">
+        <div class="panel-heading">
+          <h2>Agent memory</h2>
+          <p>This simple memory stores useful facts from earlier runs.</p>
+        </div>
+        <div id="memory-list" class="memory-list">
+          <p class="memory-empty">No memory yet. Run a task to populate it.</p>
+        </div>
+      </section>
+
+      <section class="panel panel-tools">
+        <div class="panel-heading">
+          <h2>Available tools</h2>
+          <p>Real agents combine a model with useful external actions.</p>
+        </div>
+        <div class="tool-grid">
+          <article class="tool-card">
+            <h3>Calculator</h3>
+            <p>Solves arithmetic expressions and returns step-ready results.</p>
+          </article>
+          <article class="tool-card">
+            <h3>Study Planner</h3>
+            <p>Breaks learning goals into focused day-by-day sessions.</p>
+          </article>
+          <article class="tool-card">
+            <h3>Summarizer</h3>
+            <p>Compresses text into a shorter and clearer explanation.</p>
+          </article>
+          <article class="tool-card">
+            <h3>Memory Store</h3>
+            <p>Keeps short facts that the agent can reuse on later tasks.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
